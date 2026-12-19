@@ -345,6 +345,55 @@ html,body{margin:0;height:100%;background:#030806;overscroll-behavior:none;overf
 .icx-s{width:190px;display:flex;flex-direction:column;gap:6px;text-align:center}.icx-s .bk-m{text-align:left}.icx-c{align-items:center}
 .icx-a{width:22px;height:1.5px;background:rgba(247,201,72,.38)}
 @media (max-width:899px){.icx{flex-direction:column}.icx-c{order:-1}.icx-a{width:1.5px;height:14px}}
+/* ===== Tanda 4 · escudos PNG, DT, carrera, animaciones ===== */
+.bimg{object-fit:contain}
+.dtf input{font-size:16px}
+.dtc{display:flex;align-items:center;gap:12px;margin-bottom:4px}.dtc>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dtc .lab{font:var(--lab);letter-spacing:.5px;text-transform:uppercase;color:var(--ac)}.dtc b{font:800 19px var(--f)}.dtc .muted{font-size:12px}
+.tro .best{color:#e9efe9}
+.tdl{display:flex;flex-direction:column;gap:4px}
+.td,.tj{display:flex;align-items:center;gap:10px;margin:0;padding:8px 10px}
+.td .tdcup{width:22px;height:31px;object-fit:contain;flex:none;filter:grayscale(1) brightness(.75);opacity:.7}
+.td.champ .tdcup,.td.live .tdcup{filter:none;opacity:1}
+.td .tfb.tdcup{font-size:20px;line-height:31px;text-align:center}
+.tdn{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.tdn b{font:700 12.5px/1.2 var(--f)}
+.tdn span{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mu);font-weight:700}.tdn .bdg{width:14px;height:16px}
+.tdr{font:var(--lab);letter-spacing:.4px;text-transform:uppercase;color:var(--mu);text-align:right;flex:none;max-width:44%}
+.td.champ{border-color:rgba(247,201,72,.45)}.td.champ .tdr{color:#f7c948}.td.runner .tdr{color:#e6edf5}.td.live .tdr,.tj.now .tdr{color:var(--ac)}
+.tj.now{border-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.lastm{margin-top:4px}.mday.one{grid-template-columns:1fr!important}
+.lm .lmr{font:var(--lab);color:var(--mu);letter-spacing:.3px;min-width:0;flex:0 1 38%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm{border-left:3px solid transparent!important}.lm.w{border-left-color:#22c55e!important}.lm.l{border-left-color:#e5484d!important}.lm.d{border-left-color:#8a99a0!important}
+.opt.offer{display:flex;align-items:center;gap:12px}.opt.offer>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.opt.offer .olab{font:var(--lab);letter-spacing:.5px;text-transform:uppercase;color:var(--ac)}.opt.offer .st{color:#f7c948}
+.opt.offer em{font:800 11px var(--f);font-style:normal;letter-spacing:.6px;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02));flex:none}
+
+/* animaciones sutiles de botones (sin demorar ningún toque) */
+@keyframes pfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pfPop{0%{transform:scale(.82)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes pfShine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(220%) skewX(-18deg)}}
+.btn,.opt,.seg button,.tabbar button,.links button,.back,.crow{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,filter .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,opacity .22s ease}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;z-index:-1}
+.homebtns .btn,.links button{animation:pfIn .55s cubic-bezier(.2,.8,.2,1) both}
+.homebtns .btn:nth-child(2){animation-delay:.07s}.homebtns .btn:nth-child(3){animation-delay:.14s}.links button{animation-delay:.2s}
+#modal.on .sheet>.opt,#modal.on .sheet>.btn{animation:pfIn .4s cubic-bezier(.2,.8,.2,1) both}
+#modal.on .sheet>.opt:nth-of-type(2){animation-delay:.05s}#modal.on .sheet>.opt:nth-of-type(3){animation-delay:.1s}#modal.on .sheet>.opt:nth-of-type(4){animation-delay:.15s}#modal.on .sheet>.opt:nth-of-type(5){animation-delay:.2s}
+#endBody .btn{animation:pfIn .45s .15s cubic-bezier(.2,.8,.2,1) both}
+.tabbar button.on svg{animation:pfPop .35s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover) and (pointer:fine){
+  .btn:not([disabled]):hover{transform:translateY(-2px);filter:brightness(1.07)}
+  .btn:not([disabled]):hover::after{animation:pfShine .8s ease}
+  .opt:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--ac) 55%,transparent)}
+  .seg button:not(.on):hover,.tabbar button:not(.on):hover{color:#fff;background:rgba(255,255,255,.06)}
+  .links button:hover{color:#fff}.back:hover{transform:translateX(-2px)}
+  .crow:hover{transform:translateX(3px)}
+}
+.btn:not([disabled]):active{transform:translateY(1px) scale(.97);filter:brightness(.95);transition-duration:.08s}
+.opt:active,.crow:active{transform:scale(.98);transition-duration:.08s}
+.seg button:active,.tabbar button:active,.back:active{transform:scale(.94);transition-duration:.08s}
+.links button:active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){.btn,.opt,.seg button,.tabbar button,.links button,.back,.crow{animation:none!important;transition:none!important}.btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -1163,7 +1212,16 @@ const CREST_PATH={
   arch:'M3 12A17 9 0 0 1 37 12V40H3Z'};
 function starD(x,y,r){let d='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i&1?r*.42:r;d+=(i?'L':'M')+(x+Math.cos(a)*rr).toFixed(2)+' '+(y+Math.sin(a)*rr).toFixed(2);}return d+'Z';}
 let _bn=0;
+/* escudos reales en PNG (img/escudos). Si el archivo no carga, vuelve al escudo dibujado */
+const CREST_IMG={'Boca Juniors':'bocajuniors','River Plate':'riberplate','Racing Club':'racingclub','Independiente':'independiente','San Lorenzo':'sanlorenzo','Vélez Sarsfield':'velezsarsfield'};
 function badge(id,s,txt){
+  s=s||30;const f=CREST_IMG[CLUBS[id].name];
+  if(f)return `<img class="bdg bimg" src="img/escudos/escudo-${f}.png" width="${s}" height="${s*1.12|0}" alt="" aria-hidden="true" decoding="async" data-id="${id}" data-s="${s}" onerror="crestFail(this)">`;
+  return badgeSvg(id,s,txt);
+}
+function crestFail(el){el.onerror=null;el.outerHTML=badgeSvg(+el.dataset.id,+el.dataset.s);}
+Object.values(CREST_IMG).forEach(f=>{const i=new Image();i.src='img/escudos/escudo-'+f+'.png';});
+function badgeSvg(id,s,txt){
   s=s||30;const u='k'+(_bn++),k=KIT[id],cr=crest(id),P=CREST_PATH[cr.sh]||CREST_PATH.heater,big=s>=26;
   const ring=cr.sh==='round'?(cr.ring||k.d2):null,inner=ring?'M20 9A14 14 0 1 1 19.99 9Z':P;
   let f=patSVG(cr.pat||k.cp,k.d1,k.d2,k.d3),ov='';
@@ -2728,7 +2786,9 @@ UI.rules=()=>{
   <li>Empezás en la <b>Sudamericana</b>. Si salís campeón de la Sudamericana o de la Libertadores, la temporada siguiente arranca con la <b>Recopa</b> contra el otro campeón. <b>Solo el campeón</b> sube a la Libertadores de la temporada siguiente.</li>
   <li>En la Libertadores, si terminás 3.º y estás entre los <b>4 mejores terceros</b>, pasás a los playoffs de la Sudamericana.</li>
   <li><b>Campeón de Libertadores</b> → Derby de las Américas (vs. campeón CONCACAF) → Copa Challenger (vs. ganador Copa África-Asia-Pacífico) → Copa Intercontinental (vs. campeón de la Champions League) → Mundial de Clubes FIFA (32 clubes).</li>
-  <li>Donde no hay norma: 4.º (o 3.º fuera de los 4 mejores) en Libertadores → Sudamericana al año siguiente; caer en eliminatorias o en las copas intercontinentales → repetís Libertadores; sin título en Sudamericana → repetís Sudamericana.</li></ul>
+  <li>Ganar la Libertadores ya asegura el cupo al <b>Mundial de Clubes</b>: aunque pierdas en el Derby, la Challenger o la Intercontinental, ese mismo año jugás el Mundial.</li>
+  <li>Donde no hay norma: 4.º (o 3.º fuera de los 4 mejores) en Libertadores → Sudamericana al año siguiente; caer en eliminatorias de la Libertadores o terminar el Mundial → Libertadores al año siguiente; sin título en Sudamericana → repetís Sudamericana.</li>
+  <li><b>Director técnico:</b> al empezar la carrera ponés el nombre de tu DT. Al terminar cada temporada recibís 3 ofertas de otros clubes: podés aceptar una (seguís con la copa que te ganaste, ahora con el club nuevo) o quedarte donde estás. Si cambiás de club, la Recopa la juega el club que ganó el título.</li></ul>
   <p><b>Cómo se arman los cupos 2026/27:</b> ${nL} clubes ya clasificados a la Libertadores 2027 y ${nS} a la Sudamericana 2027 (algunos por fase previa), más los campeones continentales vigentes (Palmeiras, Toluca, Mamelodi Sundowns, Al-Ahli, Auckland FC y PSG), están tomados de los cupos oficiales. El resto de los lugares se completa por ranking de clubes, porque esos cupos todavía no están definidos. Las temporadas siguientes de la carrera se completan siempre por ranking. Si elegís un club que no está entre los clasificados, entra en lugar de un equivalente de su país (ver <i>Elegir club</i>).</p>
   <div class="rh">Créditos</div>
   <p class="muted"><b>Penales Fiebre</b> · tandas de penales entre clubes. Escudos, camisetas y estadios son representaciones estilizadas generadas por código. Los trofeos se cargan desde archivos PNG locales en <b>img/</b>; sin dependencias ni fuentes externas.</p>
@@ -2753,6 +2813,27 @@ UI.seasonMenu=()=>{
   const o=(k,t,d)=>`<button class="opt has-cup" data-k="${k}">${trophyImg(k,'trophy-ico','🏆',true)}<div><b>${t}</b><span>${d}</span></div></button>`;
   openModal(`<h3>Modo Temporada</h3>`+o('LIB','Copa Libertadores','32 clubes · 8 grupos · eliminatorias')+o('SUD','Copa Sudamericana','32 clubes · playoff con los 4 mejores terceros de Libertadores')+o('REC','Recopa Sudamericana','Ida y vuelta · campeón Libertadores vs campeón Sudamericana')+o('IC','Llave intercontinental','Derby de las Américas → Challenger → Intercontinental')+o('MWC','Mundial de Clubes','32 clubes · 8 grupos · eliminatorias')+`<button class="btn" onclick="closeModal()">Cancelar</button>`);
   $$('#sheet .opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;closeModal();UI.pick(c=>Game.begin('season',k,c),k);});
+};
+
+/* ---- Modo Carrera: nombre del DT antes de elegir club ---- */
+UI.dtName=cb=>{
+  const last=Store.get('dtName','');
+  openModal(`<h3>Nueva carrera</h3><p>¿Cómo se llama el director técnico? Va a aparecer en tu trayectoria, tus títulos y las ofertas de los clubes.</p>
+  <div class="fil dtf"><input id="dtIn" maxlength="24" placeholder="Nombre del DT" autocomplete="off" value="${escH(last)}"></div>
+  <button class="btn pri" id="dtGo" style="margin-top:10px">Elegir club</button><button class="btn" onclick="closeModal()" style="margin-top:8px">Cancelar</button>`);
+  const i=$('#dtIn'),g=$('#dtGo'),ok=()=>{g.disabled=!i.value.trim();};ok();
+  i.addEventListener('input',ok);i.addEventListener('keydown',e=>{if(e.key==='Enter'&&i.value.trim())g.click();});
+  g.onclick=()=>{const n=i.value.trim().replace(/\s+/g,' ');if(!n)return;Store.set('dtName',n);Snd.play('click');closeModal();cb(n);};
+  setTimeout(()=>{try{i.focus();}catch(e){}},60);
+};
+UI.offers=nx=>{
+  const ids=Game.offers(nx.yr),dt=G.car.dt||'El DT',cur=G.club,sm=Object.fromEntries(CLUBS.map(x=>[x.id,stars(x.id)]));
+  const lab=['Salto de categoría','Proyecto en tu país','Desafío en el exterior'];
+  openModal(`<h3>Fin de temporada · Ofertas</h3><p><b>${escH(dt)}</b>, tres clubes quieren contratarte para la temporada ${edLabel(nx.yr)}. Si aceptás, llevás a tu nuevo club a la <b>${nx.txt}</b>.</p>
+  ${ids.map((id,i)=>`<button class="opt offer" data-id="${id}">${badge(id,40)}<div><span class="olab">${lab[i]}</span><b>${club(id).name}</b><span>${flagSpan(id)} ${CC[club(id).cc]} · <span class="st">${starStr(sm[id])}</span></span></div><em>Aceptar</em></button>`).join('')}
+  <button class="btn" id="ofStay" style="margin-top:4px">Quedarme en ${club(cur).name}</button>`);
+  $$('#sheet .offer').forEach(b=>b.onclick=()=>{const id=+b.dataset.id;Snd.play('click');closeModal();Game.switchClub(id,nx.yr);Game.save();toast(`${dt} es el nuevo DT de ${club(id).name}`);Game.advance(nx);});
+  $('#ofStay').onclick=()=>{Snd.play('click');closeModal();G.car.off=null;Game.advance(nx);};
 };
 
 /* ---- selector de club: solo el universo habilitado del torneo elegido ---- */
@@ -2866,7 +2947,14 @@ function hubHome(c){
     if(L.length)day=`<div class="rh">${R.n} · resto de los cruces</div><div class="card"><div class="mday">${L.join('')}</div></div>`;}
   const grp=hasG?`<div class="card">${grpTable(c,c.ug,true)}<div class="muted leg">${grpLegend(c)}</div></div>`:'';
   const cup=`<div class="card cupcard">${trophyImg(c.k,'cupimg','🏆',true)}<div><span class="lab">Competencia en juego</span><b>${t}</b><span class="muted">Edición ${edLabel(c.yr)}</span></div></div>`;
-  return `<div class="hgrid"><div class="hcol">${hero}</div><div class="hcol">${grp}${day}${cup}</div></div>`;
+  return `<div class="hgrid"><div class="hcol">${hero}</div><div class="hcol">${grp}${day}${cup}</div></div>${lastMatches(3)}`;
+}
+/* últimos partidos jugados (los más nuevos arriba) */
+function lastMatches(n){
+  const L=(G.car.hist||[]).slice(-n).reverse();if(!L.length)return '';
+  const row=x=>x.u==null?`<div class="fx"><div class="tm">${x.txt}</div></div>`
+    :`<div class="fx lm ${x.w>0?'w':x.w<0?'l':'d'}"><span class="lmr">${x.rn===TITLE[x.k]?TITLE[x.k]:(SHORT[x.k]||TITLE[x.k])+' · '+x.rn}</span><div class="tm">${badge(x.u,18)}<span>${club(x.u).code}</span></div><span class="sc">${x.gu} - ${x.go}</span><div class="tm r"><span>${club(x.o).code}</span>${badge(x.o,18)}</div></div>`;
+  return `<div class="lastm"><div class="rh">Últimos partidos</div><div class="card"><div class="mday one">${L.map(row).join('')}</div></div></div>`;
 }
 /* ---------- TORNEO: todos los grupos + mejores terceros/segundos · cuadro de llaves ---------- */
 function hubTour(c0){
@@ -2927,15 +3015,29 @@ function bracketLines(){
   const me=$('.bk-m.mine',bk),w=bk.parentElement;if(me&&w.scrollWidth>w.clientWidth+4){const r=me.getBoundingClientRect(),wr=w.getBoundingClientRect();w.scrollLeft=Math.max(0,w.scrollLeft+r.left-wr.left-(wr.width-r.width)/2);}
 }
 window.addEventListener('resize',()=>{if($('#bk'))bracketLines();});
-/* ---------- CARRERA: palmarés con las copas ganadas (fotos de img/) ---------- */
+/* ---------- CARRERA: DT, palmarés (un trofeo por título), torneos disputados, estadísticas y trayectoria ---------- */
 function hubCareer(c){
-  const s=G.st,won={};G.tro.forEach(t=>{won[t.k]=(won[t.k]||0)+1;});
-  const ks=G.mode==='career'?['SUD','LIB','REC','DER','CHA','INT','MWC']:[...new Set(G.chain.concat(G.tro.map(t=>t.k),[c.k]))];
-  const eds=k=>G.tro.filter(t=>t.k===k).map(t=>edLabel(t.y)).join(' · ');
-  const shelf=`<div class="shelf">${ks.map(k=>`<div class="tro ${won[k]?'won':''}">${trophyImg(k,'troimg','🏆',true)}<b>${TITLE[k]}</b><span>${won[k]?(won[k]>1?won[k]+' títulos':'Campeón'):'Por ganar'}</span>${won[k]?`<em>${eds(k)}</em>`:''}</div>`).join('')}</div>`,list='';
-  const h=G.car.hist.slice(-6).reverse().map(x=>`<div class="fx"><div class="tm">${x.txt}</div></div>`).join('')||'<div class="muted">Sin partidos todavía.</div>';
-  return `<div class="hgrid"><div class="hcol"><div class="card"><div class="stats"><div><b>${s.pj}</b><span>Partidos</span></div><div><b>${s.w}</b><span>Victorias</span></div><div><b>${s.gf}</b><span>Goles</span></div><div><b>${s.sv}</b><span>Atajadas</span></div><div><b>${G.tro.length}</b><span>Títulos</span></div><div><b>${s.pj?Math.round(100*s.gf/Math.max(1,s.gf+s.ga)):0}%</b><span>Efectividad</span></div></div></div>
-  <div class="rh">Palmarés</div>${shelf}${list}</div><div class="hcol"><div class="rh">Últimos partidos</div>${h}
+  const s=G.st,car=G.car,tour=car.tour||[],career=G.mode==='career';
+  const ks=career?['SUD','LIB','REC','DER','CHA','INT','MWC']:[...new Set(G.chain.concat(G.tro.map(t=>t.k),tour.map(t=>t.k),[c.k]))];
+  const won=G.tro.slice().sort((a,b)=>a.y-b.y||ks.indexOf(a.k)-ks.indexOf(b.k));
+  const bestOf=k=>tour.filter(t=>t.k===k).reduce((m,t)=>!m||t.s>m.s?t:m,null);
+  const wonCards=won.map(t=>`<div class="tro won">${trophyImg(t.k,'troimg','🏆',true)}<b>${TITLE[t.k]}</b><span>Campeón</span><em>${edLabel(t.y)}${t.c!=null&&CLUBS[t.c]?' · '+club(t.c).code:''}</em></div>`);
+  const rest=ks.filter(k=>!G.tro.some(t=>t.k===k)).map(k=>{const b=bestOf(k);
+    return `<div class="tro">${trophyImg(k,'troimg','🏆',true)}<b>${TITLE[k]}</b>${b?`<span class="best">${b.t}</span><em>Mejor desempeño · ${edLabel(b.y)}</em>`:''}</div>`;});
+  const shelf=`<div class="shelf">${wonCards.concat(rest).join('')}</div>`;
+  const live=c&&!c.fin&&c.st!=='done'?`<div class="fx td live">${trophyImg(c.k,'tdcup','🏆',true)}<div class="tdn"><b>${TITLE[c.k]} ${edLabel(c.yr)}</b><span>${badge(G.club,16)}${club(G.club).name}</span></div><span class="tdr">En juego</span></div>`:'';
+  const tds=tour.slice().reverse().map(t=>`<div class="fx td ${t.s>=7?'champ':t.s>=6?'runner':''}">${trophyImg(t.k,'tdcup','🏆',true)}<div class="tdn"><b>${TITLE[t.k]} ${edLabel(t.y)}</b><span>${t.c!=null&&CLUBS[t.c]?badge(t.c,16)+club(t.c).name:''}</span></div><span class="tdr">${t.t}</span></div>`).join('');
+  const torneos=`<div class="rh">Torneos disputados</div><div class="tdl">${live}${tds||(!live?'<div class="muted">Todavía no terminaste ningún torneo.</div>':'')}</div>`;
+  const stats=`<div class="rh">Estadísticas</div><div class="card"><div class="stats"><div><b>${s.pj}</b><span>Partidos</span></div><div><b>${s.w}</b><span>Victorias</span></div><div><b>${s.gf}</b><span>Goles</span></div><div><b>${s.sv}</b><span>Atajadas</span></div><div><b>${G.tro.length}</b><span>Títulos</span></div><div><b>${s.pj?Math.round(100*s.gf/Math.max(1,s.gf+s.ga)):0}%</b><span>Efectividad</span></div></div></div>`;
+  let dt='',path='';
+  if(career){
+    const P=car.path&&car.path.length?car.path:[{c:G.club,a:0,b:c?c.yr:0}];
+    const yrs=(a,b)=>a===b?edLabel(a):edLabel(a)+' a '+edLabel(b);
+    dt=`<div class="card dtc">${badge(G.club,46)}<div><span class="lab">Director técnico</span><b>${escH(car.dt||'Sin nombre')}</b><span class="muted">${club(G.club).name} · ${P.length} ${P.length>1?'clubes':'club'} · ${G.tro.length} ${G.tro.length===1?'título':'títulos'}</span></div></div>`;
+    path=`<div class="rh">Trayectoria</div><div class="tdl">${P.slice().reverse().map((p,i)=>{const n=G.tro.filter(t=>t.c===p.c&&t.y>=p.a&&t.y<=p.b).length;
+      return `<div class="fx tj ${i===0?'now':''}">${badge(p.c,26)}<div class="tdn"><b>${club(p.c).name}</b><span>${yrs(p.a,p.b)}${n?' · '+n+(n>1?' títulos':' título'):''}</span></div>${i===0?'<span class="tdr">Actual</span>':''}</div>`;}).join('')}</div>`;
+  }
+  return `<div class="hgrid"><div class="hcol">${dt}<div class="rh">Palmarés</div>${shelf}</div><div class="hcol">${path}${torneos}${stats}
   <button class="btn sm" id="hRules" style="margin-top:10px">Ver reglas</button></div></div>`;
 }
 
@@ -2953,7 +3055,7 @@ UI.end=o=>{
 /* ---- eventos estáticos ---- */
 (function(){
   $('#bSeason').onclick=()=>{Snd.play('click');UI.seasonMenu();};
-  $('#bCareer').onclick=()=>{Snd.play('click');UI.pick(c=>Game.begin('career','SUD',c),'SUD');};
+  $('#bCareer').onclick=()=>{Snd.play('click');UI.dtName(n=>UI.pick(c=>Game.begin('career','SUD',c,n),'SUD'));};
   $('#bCont').onclick=()=>{Snd.play('click');Game.resume();};
   $('#bRules').onclick=UI.rules;$('#bHall').onclick=UI.hall;$('#bSnd').onclick=()=>{Snd.unlock();Snd.toggle();syncSnd();};
   $('#pBack').onclick=UI.home;
@@ -2967,23 +3069,34 @@ UI.end=o=>{
 })();
 
 /* ===== Flujo: temporada, carrera encadenada, guardado automático ===== */
-const G={mode:null,club:0,comp:null,chain:[],car:{yr:0,hist:[]},tro:[],st:{pj:0,w:0,d:0,l:0,gf:0,ga:0,sv:0}};
+const G={mode:null,club:0,comp:null,chain:[],car:{yr:0,hist:[],tour:[],path:[]},tro:[],st:{pj:0,w:0,d:0,l:0,gf:0,ga:0,sv:0}};
+/* cómo le fue al usuario en una copa terminada: texto + puntaje para el "mejor desempeño" */
+const STAGE={Playoffs:['Playoffs',2],Octavos:['Octavos de final',3],Cuartos:['Cuartos de final',4],Semifinal:['Semifinales',5]};
+function stageOf(c,r){
+  if(r==='champ')return{t:'Campeón',s:7};if(r==='runner')return{t:'Subcampeón',s:6};
+  if(r==='group')return{t:'Fase de grupos'+(c.upos?' ('+c.upos+'.º)':''),s:1};
+  for(const R of c.rounds){const x=R.ties.find(t=>(t.a===c.user||t.b===c.user)&&t.w!=null&&t.w!==c.user);if(x&&STAGE[R.n])return{t:STAGE[R.n][0],s:STAGE[R.n][1]};}
+  if(c.upos)return{t:'Fase de grupos ('+c.upos+'.º)',s:1};
+  return{t:'Eliminado',s:1};
+}
+const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function carFix(){const C=G.car;C.hist=C.hist||[];C.tour=C.tour||[];C.path=C.path||[];if(G.mode==='career'&&!C.path.length&&G.comp)C.path.push({c:G.club,a:0,b:G.comp.yr});}
 const Game={
   save(){Store.set('save',{v:1,mode:G.mode,club:G.club,comp:G.comp,side:G.side,chain:G.chain,car:G.car,tro:G.tro,st:G.st});},
   resume(){
     const s=Store.get('save',null);if(!s||!s.comp)return toast('No hay partida guardada');
-    G.mode=s.mode;G.club=s.club;G.comp=s.comp;G.side=s.side||null;G.chain=s.chain||[];G.car=s.car;G.tro=s.tro||[];G.st=s.st;
+    G.mode=s.mode;G.club=s.club;G.comp=s.comp;G.side=s.side||null;G.chain=s.chain||[];G.car=s.car||{yr:0};G.tro=s.tro||[];G.st=s.st;carFix();
     if(!G.side)sidesInit();
     if(G.comp.st==='done')Game.finishComp(true);else{hubTab='i';hubCmp=0;UI.hub();}
   },
-  begin(mode,kind,club0){
-    G.mode=mode;G.club=club0;G.car={yr:0,hist:[]};G.side=null;G.prev=null;G.comp=null;G.tro=[];G.st={pj:0,w:0,d:0,l:0,gf:0,ga:0,sv:0};
+  begin(mode,kind,club0,dt){
+    G.mode=mode;G.club=club0;G.car={yr:0,hist:[],tour:[],path:mode==='career'?[{c:club0,a:0,b:0}]:[],dt:dt||''};G.side=null;G.prev=null;G.comp=null;G.tro=[];G.st={pj:0,w:0,d:0,l:0,gf:0,ga:0,sv:0};
     G.chain=kind==='IC'?['DER','CHA','INT']:[kind];
     Game.open(G.chain[0],0,{});
   },
   /* abre una competencia nueva (con sorteo si tiene grupos) */
   open(kind,yr,o){
-    o=o||{};if(G.comp&&G.comp.yr===yr)G.prev=G.comp;G.comp=makeComp(kind,G.club,Object.assign({yr},o));sidesInit();
+    o=o||{};if(G.comp&&G.comp.yr===yr)G.prev=G.comp;{const P=G.car.path,l=P&&P[P.length-1];if(l&&l.c===G.club)l.b=Math.max(l.b,yr);}G.comp=makeComp(kind,G.club,Object.assign({yr},o));sidesInit();
     Game.save();hubTab='i';hubCmp=0;hubSub=G.comp.groups.length&&!G.comp.drop?'g':'k';
     if(G.comp.groups.length&&!G.comp.drop)UI.draw(G.comp,()=>UI.hub());
     else{UI.hub();if(G.comp.drop)toast('Entrás a los playoffs de la Sudamericana');}
@@ -2995,7 +3108,7 @@ const Game={
   onEnd(d,r){
     const c=G.comp,s=G.st;
     Hall.game(r);s.pj++;if(r.won)s.w++;else if(r.draw)s.d++;else s.l++;s.gf+=r.gu;s.ga+=r.go;s.sv+=r.saves;
-    G.car.hist.push({txt:`${TITLE[c.k]} ${edLabel(c.yr)} · ${d.rn}: ${club(G.club).code} ${r.gu}-${r.go} ${club(d.opp).code}`});
+    G.car.hist.push({txt:`${TITLE[c.k]} ${edLabel(c.yr)} · ${d.rn}: ${club(G.club).code} ${r.gu}-${r.go} ${club(d.opp).code}`,k:c.k,y:c.yr,rn:d.rn,u:G.club,o:d.opp,gu:r.gu,go:r.go,w:r.won?1:r.draw?0:-1});
     if(G.car.hist.length>60)G.car.hist.shift();
     recUser(c,d,r.gu,r.go);stepAll(c);Game.save();
     if(c.st==='done')Game.finishComp();else UI.hub();
@@ -3003,8 +3116,9 @@ const Game={
   /* decide qué sigue al terminar una competencia */
   finishComp(again){
     const c=G.comp,r=userResult(c),champ=r==='champ',name=TITLE[c.k]+' '+edLabel(c.yr);
-    if(!again&&!c.fin){c.fin=1;if(champ){G.tro.push({y:c.yr,k:c.k});Hall.title(c.k,c.yr,G.club);}
-      if(G.mode==='season'&&!(champ&&(G.chain.length>1||c.k==='INT')))sidesFinish();   // fin de la temporada: las demás copas terminan
+    if(!again&&!c.fin){c.fin=1;if(champ){G.tro.push({y:c.yr,k:c.k,c:G.club});Hall.title(c.k,c.yr,G.club);}
+      {const so=stageOf(c,r);(G.car.tour=G.car.tour||[]).push({k:c.k,y:c.yr,c:G.club,t:so.t,s:so.s});}
+      if(G.mode==='season'&&!(inIC(c.k)||(champ&&G.chain.length>1)))sidesFinish();   // fin de la temporada: las demás copas terminan
       if(champ&&G.mode==='career'&&(c.k==='LIB'||c.k==='SUD')){G.car.recYr=c.yr+1;G.car.recWon=c.k;}
       Game.save();}
     const menu={t:'Menú principal',f:()=>{Game.save();UI.home();}};
@@ -3016,11 +3130,11 @@ const Game={
     const btns=[];
     if(G.mode==='season'){
       if(champ&&G.chain.length>1&&G.chain[0]===c.k){const nx=G.chain[1];btns.push({t:'Siguiente: '+TITLE[nx],c:'pri',f:()=>{G.chain.shift();Game.open(nx,c.yr,{});}});}
-      else if(champ&&c.k==='INT')btns.push({t:'Seguir al Mundial de Clubes',c:'gold',f:()=>{G.chain=['MWC'];Game.open('MWC',c.yr,{});}});
+      else if(inIC(c.k)&&(c.k==='INT'||!champ))btns.push({t:'Seguir al Mundial de Clubes',c:champ?'gold':'pri',f:()=>{G.chain=['MWC'];Game.open('MWC',c.yr,{});}});
       btns.push({t:'Jugar otra copa',c:champ&&!btns.length?'pri':'',f:()=>{UI.seasonMenu();}},menu);
     }else{
       const nx=Game.careerNext(c,r);
-      btns.push({t:'Siguiente: '+nx.txt,c:'pri',f:()=>Game.advance(nx)});
+      btns.push({t:'Siguiente: '+nx.txt,c:'pri',f:()=>nx.yr>c.yr?UI.offers(nx):Game.advance(nx)});
       btns.push(menu);
       sub+=`<br><span style="color:#8fd3ff">→ ${nx.txt}</span>`;
     }
@@ -3038,11 +3152,27 @@ const Game={
         if(c.upos===4)return{k:'SUD',yr:yr+1,txt:'Copa Sudamericana '+edLabel(yr+1)};
         return{k:'LIB',yr:yr+1,txt:'Copa Libertadores '+edLabel(yr+1)};
       case'REC':return G.car.after||{k:'LIB',yr,txt:'Copa Libertadores '+edLabel(yr)};
-      case'DER':return r==='champ'?{k:'CHA',yr,txt:'Copa Challenger'}:{k:'LIB',yr:yr+1,txt:'Copa Libertadores '+edLabel(yr+1)};
-      case'CHA':return r==='champ'?{k:'INT',yr,txt:'Final de la Copa Intercontinental'}:{k:'LIB',yr:yr+1,txt:'Copa Libertadores '+edLabel(yr+1)};
-      case'INT':return r==='champ'?{k:'MWC',yr,txt:'Mundial de Clubes FIFA'}:{k:'LIB',yr:yr+1,txt:'Copa Libertadores '+edLabel(yr+1)};
+      case'DER':return r==='champ'?{k:'CHA',yr,txt:'Copa Challenger'}:{k:'MWC',yr,txt:'Mundial de Clubes FIFA (cupo asegurado por la Libertadores)'};
+      case'CHA':return r==='champ'?{k:'INT',yr,txt:'Final de la Copa Intercontinental'}:{k:'MWC',yr,txt:'Mundial de Clubes FIFA (cupo asegurado por la Libertadores)'};
+      case'INT':return{k:'MWC',yr,txt:'Mundial de Clubes FIFA'+(r==='champ'?'':' (cupo asegurado por la Libertadores)')};
       default:return{k:'LIB',yr:yr+1,txt:'Nueva temporada · Libertadores '+edLabel(yr+1)};
     }
+  },
+  /* fin de temporada: 3 ofertas (se guardan para que no cambien al volver a abrir) */
+  offers(yr){
+    const C=G.car;if(C.off&&C.off.yr===yr&&C.off.ids.length)return C.off.ids;
+    const r0=rating(G.club),best=Math.max(1,...(C.tour||[]).filter(t=>t.y===yr-1).map(t=>t.s)),b=best>=7?7:best>=5?3:best>=3?0:-3;
+    const pool=CLUBS.filter(x=>x.conf==='CON'&&x.id!==G.club),out=[];
+    const take=(lo,hi,tg,f)=>{let l=pool.filter(x=>!out.includes(x.id)&&x.r>=lo&&x.r<=hi&&(!f||f(x)));
+      if(!l.length)l=pool.filter(x=>!out.includes(x.id)).sort((a,b2)=>Math.abs(a.r-tg)-Math.abs(b2.r-tg)).slice(0,4);out.push(pick(l).id);};
+    take(r0+2+b,r0+12+b,r0+7+b);                                             // un salto de categoría
+    take(r0-4+b/2,r0+4+b/2,r0+b/2,x=>x.cc===club(G.club).cc);               // uno de nivel parecido en tu país
+    take(r0-10,r0+5,r0-2,x=>x.cc!==club(G.club).cc);                         // un desafío en otro país
+    C.off={yr,ids:out};Game.save();return out;
+  },
+  switchClub(id,yr){
+    const P=G.car.path=G.car.path||[];const l=P[P.length-1];if(l&&l.b>=yr)l.b=yr-1;
+    P.push({c:id,a:yr,b:yr});G.club=id;G.car.recYr=null;G.car.off=null;
   },
   advance(nx){
     const cy=G.comp?G.comp.yr:0;
